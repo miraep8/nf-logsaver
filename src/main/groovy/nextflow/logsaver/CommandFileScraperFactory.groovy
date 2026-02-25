@@ -14,32 +14,23 @@
  * limitations under the License.
  */
 
-package miraep8.plugin
+package nextflow.logsaver
 
 import groovy.transform.CompileStatic
 import nextflow.Session
-import nextflow.plugin.extension.Function
-import nextflow.plugin.extension.PluginExtensionPoint
+import nextflow.trace.TraceObserver
+import nextflow.trace.TraceObserverFactory
 
 /**
- * Implements a custom function which can be imported by
- * Nextflow scripts.
+ * Implements a factory object required to create
+ * the {@link CommandFileScraperObserver} instance.
  */
 @CompileStatic
-class CommandFileScraperExtension extends PluginExtensionPoint {
+class CommandFileScraperFactory implements TraceObserverFactory {
 
     @Override
-    protected void init(Session session) {
-    }
-
-    /**
-     * Say hello to the given target.
-     *
-     * @param target
-     */
-    @Function
-    void sayHello(String target) {
-        println "Hello, ${target}!"
+    Collection<TraceObserver> create(Session session) {
+        return List.<TraceObserver>of(new CommandFileScraperObserver())
     }
 
 }

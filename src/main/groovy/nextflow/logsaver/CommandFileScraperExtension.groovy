@@ -14,19 +14,34 @@
  * limitations under the License.
  */
 
-package miraep8.plugin
+package nextflow.logsaver
 
 import groovy.transform.CompileStatic
-import nextflow.plugin.BasePlugin
-import org.pf4j.PluginWrapper
+import nextflow.Session
+import nextflow.plugin.extension.Function
+import nextflow.plugin.extension.PluginExtensionPoint
 
 /**
- * The plugin entry point
+ * Implements a custom function which can be imported by
+ * Nextflow scripts.
+ * NOTE: this is just filler code from the nextflow plugin create
+ * code, leaving for now! :) 
  */
 @CompileStatic
-class CommandFileScraperPlugin extends BasePlugin {
+class CommandFileScraperExtension extends PluginExtensionPoint {
 
-    CommandFileScraperPlugin(PluginWrapper wrapper) {
-        super(wrapper)
+    @Override
+    protected void init(Session session) {
     }
+
+    /**
+     * Say hello to the given target.
+     *
+     * @param target
+     */
+    @Function
+    void sayHello(String target) {
+        println "Hello, ${target}!"
+    }
+
 }

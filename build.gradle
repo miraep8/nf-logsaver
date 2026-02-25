@@ -7,11 +7,11 @@ version = '0.1.0'
 nextflowPlugin {
     nextflowVersion = '24.10.0'
 
-    provider = 'miraep8'
-    className = 'miraep8.plugin.CommandFileScraperPlugin'
+    provider = 'nextflow'
+    className = 'nextflow.logsaver.CommandFileScraperPlugin'
     extensionPoints = [
-        'miraep8.plugin.CommandFileScraperExtension',
-        'miraep8.plugin.CommandFileScraperFactory'
+        'nextflow.logsaver.CommandFileScraperExtension',
+        'nextflow.logsaver.CommandFileScraperFactory'
     ]
 
 }

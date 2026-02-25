@@ -14,23 +14,19 @@
  * limitations under the License.
  */
 
-package miraep8.plugin
+package nextflow.logsaver
 
 import groovy.transform.CompileStatic
-import nextflow.Session
-import nextflow.trace.TraceObserver
-import nextflow.trace.TraceObserverFactory
+import nextflow.plugin.BasePlugin
+import org.pf4j.PluginWrapper
 
 /**
- * Implements a factory object required to create
- * the {@link CommandFileScraperObserver} instance.
+ * The plugin entry point
  */
 @CompileStatic
-class CommandFileScraperFactory implements TraceObserverFactory {
+class CommandFileScraperPlugin extends BasePlugin {
 
-    @Override
-    Collection<TraceObserver> create(Session session) {
-        return List.<TraceObserver>of(new CommandFileScraperObserver())
+    CommandFileScraperPlugin(PluginWrapper wrapper) {
+        super(wrapper)
     }
-
 }

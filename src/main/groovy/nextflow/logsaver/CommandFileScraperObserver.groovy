@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package miraep8.plugin
+package nextflow.logsaver
 
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
@@ -44,7 +44,7 @@ class CommandFileScraperObserver implements TraceObserver {
         this.session = session
         log.debug "CommandFileScraper plugin: Initialized successfully"
         def outdir = session.params.outdir ?: 'results'
-        this.logFolder = Paths.get(outdir.toString()).resolve('all_step_command_err_out_files')
+        this.logFolder = Paths.get(outdir.toString()).resolve('logsaver_command_err_out_sh_files')
         if ( !Files.exists(logFolder) ) {
             Files.createDirectories(logFolder)
             log.info "Created plugin log directory: ${logFolder}"
@@ -59,7 +59,8 @@ class CommandFileScraperObserver implements TraceObserver {
        if (task && task.workDir && logFolder) {
             def fileMap = [
                 '.command.err': '.err',
-                '.command.out': '.out'
+                '.command.out': '.out',
+                '.command.sh': '.sh'
             ]
             def procName = task.name.tokenize(':')[-1].toLowerCase()
             def shortHash = task.hash.toString().substring(0, 6)
