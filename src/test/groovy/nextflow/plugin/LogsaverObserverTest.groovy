@@ -1,4 +1,4 @@
-package miraep8.plugin
+package nextflow.plugin
 
 import nextflow.Session
 import spock.lang.Specification
@@ -7,16 +7,16 @@ import spock.lang.Specification
  * Implements a basic factory test
  *
  */
-class CommandFileScraperObserverTest extends Specification {
+class LogsaverObserverTest extends Specification {
 
     def 'should create the observer instance' () {
         given:
-        def factory = new CommandFileScraperFactory()
+        def factory = new LogsaverFactory()
         when:
         def result = factory.create(Mock(Session))
         then:
         result.size() == 1
-        result.first() instanceof CommandFileScraperObserver
+        result.first() instanceof LogsaverObserver
     }
 
 }

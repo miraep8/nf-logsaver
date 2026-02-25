@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package nextflow.logsaver
+package nextflow.plugin
 
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
@@ -34,7 +34,7 @@ import java.nio.file.Paths
  */
 @Slf4j
 @CompileStatic
-class CommandFileScraperObserver implements TraceObserver {
+class LogsaverObserver implements TraceObserver {
 
     private Session session
     private Path logFolder
@@ -42,7 +42,7 @@ class CommandFileScraperObserver implements TraceObserver {
     @Override
     void onFlowCreate(Session session) {
         this.session = session
-        log.debug "CommandFileScraper plugin: Initialized successfully"
+        log.debug "LogSaver plugin: Initialized successfully"
         def outdir = session.params.outdir ?: 'results'
         this.logFolder = Paths.get(outdir.toString()).resolve('logsaver_command_err_out_sh_files')
         if ( !Files.exists(logFolder) ) {

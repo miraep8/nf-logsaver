@@ -8,10 +8,10 @@ nextflowPlugin {
     nextflowVersion = '24.10.0'
 
     provider = 'nextflow'
-    className = 'nextflow.logsaver.CommandFileScraperPlugin'
+    className = 'nextflow.plugin.LogsaverPlugin'
     extensionPoints = [
-        'nextflow.logsaver.CommandFileScraperExtension',
-        'nextflow.logsaver.CommandFileScraperFactory'
+        'nextflow.plugin.LogsaverExtension',
+        'nextflow.plugin.LogsaverFactory'
     ]
 
 }

@@ -14,23 +14,32 @@
  * limitations under the License.
  */
 
-package nextflow.logsaver
+package nextflow.plugin
 
 import groovy.transform.CompileStatic
 import nextflow.Session
-import nextflow.trace.TraceObserver
-import nextflow.trace.TraceObserverFactory
+import nextflow.plugin.extension.Function
+import nextflow.plugin.extension.PluginExtensionPoint
 
 /**
- * Implements a factory object required to create
- * the {@link CommandFileScraperObserver} instance.
+ * Implements a custom function which can be imported by
+ * Nextflow scripts.
  */
 @CompileStatic
-class CommandFileScraperFactory implements TraceObserverFactory {
+class LogsaverExtension extends PluginExtensionPoint {
 
     @Override
-    Collection<TraceObserver> create(Session session) {
-        return List.<TraceObserver>of(new CommandFileScraperObserver())
+    protected void init(Session session) {
+    }
+
+    /**
+     * Say hello to the given target.
+     *
+     * @param target
+     */
+    @Function
+    void sayHello(String target) {
+        println "Hello, ${target}!"
     }
 
 }

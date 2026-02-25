@@ -14,19 +14,23 @@
  * limitations under the License.
  */
 
-package nextflow.logsaver
+package nextflow.plugin
 
 import groovy.transform.CompileStatic
-import nextflow.plugin.BasePlugin
-import org.pf4j.PluginWrapper
+import nextflow.Session
+import nextflow.trace.TraceObserver
+import nextflow.trace.TraceObserverFactory
 
 /**
- * The plugin entry point
+ * Implements a factory object required to create
+ * the {@link LogsaverObserver} instance.
  */
 @CompileStatic
-class CommandFileScraperPlugin extends BasePlugin {
+class LogsaverFactory implements TraceObserverFactory {
 
-    CommandFileScraperPlugin(PluginWrapper wrapper) {
-        super(wrapper)
+    @Override
+    Collection<TraceObserver> create(Session session) {
+        return List.<TraceObserver>of(new LogsaverObserver())
     }
+
 }
