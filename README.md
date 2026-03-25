@@ -68,6 +68,3 @@ On an example sample `gutzymo.1177` will result in a folder in your outdir with 
 ## License
 MIT
 
-> [!NOTE]
-> The Nextflow Plugin registry is currently available as preview technology. Contact info@nextflow.io to learn how to get access to it.
-> 
